@@ -31,7 +31,7 @@ export const PATCH = authorization(async (req, { params }: { params: { id: strin
     logoUrl?: string,
   }
 
-  const data = await prisma.agent.update({
+  await prisma.agent.update({
     where: {
       id: params.id,
       userId: req.user.id
@@ -46,7 +46,7 @@ export const PATCH = authorization(async (req, { params }: { params: { id: strin
     }
   })
 
-  return NextResponse.json(data)
+  return NextResponse.json({})
 })
 
 export const DELETE = authorization(async (req, { params }: { params: { id: string } }) => {
@@ -64,5 +64,5 @@ export const DELETE = authorization(async (req, { params }: { params: { id: stri
     })
   }
 
-  return NextResponse.json(data)
+  return NextResponse.json({})
 })
