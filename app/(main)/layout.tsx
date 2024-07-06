@@ -6,7 +6,7 @@ export default function MainLayout({
   children: React.ReactNode
 }>) {
   return <div>
-    <div className="min-h-[calc(100svh-69px)]">
+    <div className="min-h-svh">
       <Header />
       {children}
     </div>
