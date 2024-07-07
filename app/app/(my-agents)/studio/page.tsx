@@ -82,13 +82,13 @@ export default function Studio() {
         ...data,
         configs: resultSchema.configs,
         tools: resultSchema.tools,
-        raw: resultSchema,
+        raw: {
+          ...resultSchema,
+          useCase: useCaseForm.getValues().useCase || '',
+        },
       }),
     })
     setLoading(false)
-    const result = await resp.json()
-
-    setResultSchema(result)
   }
 
   return <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:px-6">
